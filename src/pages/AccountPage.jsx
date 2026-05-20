@@ -4,9 +4,7 @@ import Card from '../components/Card';
 import LoadingSpinner from '../components/LoadingSpinner';
 import BottomNav from '../components/BottomNav';
 import { AlertTriangle, ArrowLeft, Shield, User } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
-
-const API_URL = `${API_BASE_URL}/api/client/account`;
+import { MOCK_ACCOUNT } from '../data/mockData';
 
 export default function AccountPage({ token, onBack, onNavigate }) {
   const [account, setAccount] = useState(null);
@@ -16,17 +14,11 @@ export default function AccountPage({ token, onBack, onNavigate }) {
   useEffect(() => {
     const loadAccount = async () => {
       try {
-        const response = await fetch(API_URL, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          setError(data.message || 'Impossible de charger les informations du compte.');
-          return;
-        }
-        setAccount(data.account);
+        // Simulation d'un délai réseau
+        await new Promise(resolve => setTimeout(resolve, 500));
+        setAccount(MOCK_ACCOUNT);
       } catch (err) {
-        setError('Impossible de joindre le serveur.');
+        setError('Une erreur est survenue.');
       } finally {
         setLoading(false);
       }

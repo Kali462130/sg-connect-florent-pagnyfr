@@ -5,9 +5,7 @@ import Input from '../components/Input';
 import LoadingSpinner from '../components/LoadingSpinner';
 import BottomNav from '../components/BottomNav';
 import { AlertTriangle, ArrowLeft, Clock, Send, Wallet } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
-
-const API_URL = `${API_BASE_URL}/api/client/transfer`;
+import { MOCK_TRANSFER } from '../data/mockData';
 
 export default function TransferPage({ token, onBack, onNavigate }) {
   const [transfer, setTransfer] = useState(null);
@@ -21,18 +19,12 @@ export default function TransferPage({ token, onBack, onNavigate }) {
   useEffect(() => {
     const loadTransfer = async () => {
       try {
-        const response = await fetch(API_URL, {
-          headers: { Authorization: 'Bearer ' + token }
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          setStatus('Impossible de charger les informations de virement.');
-          return;
-        }
-        setTransfer(data.transfer);
-        setBeneficiaryId(data.transfer.beneficiaries[0]?.id || '');
+        // Simulation d'un délai réseau
+        await new Promise(resolve => setTimeout(resolve, 500));
+        setTransfer(MOCK_TRANSFER);
+        setBeneficiaryId(MOCK_TRANSFER.beneficiaries[0]?.id || '');
       } catch (err) {
-        setStatus('Impossible de joindre le serveur.');
+        setStatus('Une erreur est survenue.');
       } finally {
         setLoading(false);
       }
@@ -45,22 +37,13 @@ export default function TransferPage({ token, onBack, onNavigate }) {
     setSubmitting(true);
     setStatus('');
     try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + token
-        },
-        body: JSON.stringify({ beneficiaryId, amount, note })
-      });
-      const data = await response.json();
-      setStatus(response.ok ? data.transfer.message : data.message || "Erreur lors de l'envoi du virement.");
-      if (response.ok) {
-        setAmount('');
-        setNote('');
-      }
+      // Simulation d'un délai réseau
+      await new Promise(resolve => setTimeout(resolve, 800));
+      setStatus('Virement envoyé avec succès!');
+      setAmount('');
+      setNote('');
     } catch (err) {
-      setStatus('Impossible de joindre le serveur.');
+      setStatus('Erreur lors de l\'envoi du virement.');
     } finally {
       setSubmitting(false);
     }

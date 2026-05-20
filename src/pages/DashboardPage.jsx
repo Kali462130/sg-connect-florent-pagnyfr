@@ -6,7 +6,7 @@ import Modal from '../components/Modal';
 import LoadingSpinner from '../components/LoadingSpinner';
 import VisaCard from '../components/VisaCard';
 import BottomNav from '../components/BottomNav';
-import { API_BASE_URL } from '../config/api';
+import { MOCK_DASHBOARD } from '../data/mockData';
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -22,8 +22,6 @@ import {
   ShoppingCart,
   Wallet,
 } from 'lucide-react';
-
-const API_URL = `${API_BASE_URL}/api/dashboard`;
 
 const transactionIcons = {
   shopping: ShoppingCart,
@@ -74,17 +72,11 @@ export default function DashboardPage({ token, onLogout, onNavigate }) {
   useEffect(() => {
     const loadDashboard = async () => {
       try {
-        const response = await fetch(API_URL, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          setError(data.message || 'Impossible de charger le tableau de bord.');
-          return;
-        }
-        setDashboard(data.dashboard);
+        // Simulation d'un délai réseau
+        await new Promise(resolve => setTimeout(resolve, 500));
+        setDashboard(MOCK_DASHBOARD);
       } catch (err) {
-        setError('Impossible de joindre le serveur.');
+        setError('Une erreur est survenue.');
       } finally {
         setLoading(false);
       }

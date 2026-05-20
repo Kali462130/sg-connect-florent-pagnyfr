@@ -4,9 +4,7 @@ import Card from '../components/Card';
 import LoadingSpinner from '../components/LoadingSpinner';
 import BottomNav from '../components/BottomNav';
 import { ArrowLeft, Bell, ChevronRight, Fingerprint, LockKeyhole, Shield, Smartphone } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
-
-const API_URL = `${API_BASE_URL}/api/client/security`;
+import { MOCK_SECURITY } from '../data/mockData';
 
 const optionIcons = {
   '2fa': Smartphone,
@@ -23,17 +21,11 @@ export default function SecurityPage({ token, onBack, onNavigate }) {
   useEffect(() => {
     const loadSecurity = async () => {
       try {
-        const response = await fetch(API_URL, {
-          headers: { Authorization: 'Bearer ' + token }
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          setError(data.message || 'Impossible de charger les paramètres de sécurité.');
-          return;
-        }
-        setSecurity(data.security);
+        // Simulation d'un délai réseau
+        await new Promise(resolve => setTimeout(resolve, 500));
+        setSecurity(MOCK_SECURITY);
       } catch (err) {
-        setError('Impossible de joindre le serveur.');
+        setError('Une erreur est survenue.');
       } finally {
         setLoading(false);
       }

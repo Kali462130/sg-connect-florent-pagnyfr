@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import SGLogo from '../components/SGLogo';
 import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
-
-const API_URL = `${API_BASE_URL}/api/auth/login`;
+import { MOCK_USERS } from '../data/mockData';
 
 export default function LoginPage({ initialIdentifier = '', onLoginSuccess }) {
   const [identifierClient, setIdentifierClient] = useState(initialIdentifier || '5418759624');
@@ -21,25 +19,24 @@ export default function LoginPage({ initialIdentifier = '', onLoginSuccess }) {
     setStatus('');
 
     try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ identifierClient, secretCode, rememberId })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
+      // Validation locale avec les données mock
+      const user = MOCK_USERS.find(u => u.identifierClient === identifierClient);
+      
+      if (!user || user.secretCode !== secretCode) {
         setStatus('error');
-        setMessage(data.message || 'Erreur de connexion.');
+        setMessage('Identifiant ou code secret incorrect.');
       } else {
+        // Simulation d'un délai réseau
+        await new Promise(resolve => setTimeout(resolve, 500));
         setStatus('success');
-        setMessage(data.message || 'Connexion réussie.');
-        onLoginSuccess?.(data.token, rememberId, identifierClient);
+        setMessage('Connexion réussie.');
+        // Génération d'un token simple
+        const token = btoa(`${identifierClient}:${Date.now()}`);
+        onLoginSuccess?.(token, rememberId, identifierClient);
       }
     } catch (error) {
       setStatus('error');
-      setMessage('Impossible de joindre le serveur.');
+      setMessage('Une erreur est survenue.');
     } finally {
       setLoading(false);
     }

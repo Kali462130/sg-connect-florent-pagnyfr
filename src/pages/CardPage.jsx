@@ -5,9 +5,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import VisaCard from '../components/VisaCard';
 import BottomNav from '../components/BottomNav';
 import { ArrowLeft, CreditCard, Settings, Wifi, Lock } from 'lucide-react';
-import { API_BASE_URL } from '../config/api';
-
-const API_URL = `${API_BASE_URL}/api/client/card`;
+import { MOCK_CARD } from '../data/mockData';
 
 export default function CardPage({ token, onBack, onNavigate }) {
   const [card, setCard] = useState(null);
@@ -18,17 +16,11 @@ export default function CardPage({ token, onBack, onNavigate }) {
   useEffect(() => {
     const loadCard = async () => {
       try {
-        const response = await fetch(API_URL, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          setError(data.message || 'Impossible de charger les informations de la carte.');
-          return;
-        }
-        setCard(data.card);
+        // Simulation d'un délai réseau
+        await new Promise(resolve => setTimeout(resolve, 500));
+        setCard(MOCK_CARD);
       } catch (err) {
-        setError('Impossible de joindre le serveur.');
+        setError('Une erreur est survenue.');
       } finally {
         setLoading(false);
       }
